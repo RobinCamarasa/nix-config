@@ -13,10 +13,12 @@
     home.packages = lib.mkIf config.ft.pass.enable [
       pkgs.fzf
       pkgs.wl-clipboard
+      pkgs.zbar
       (pkgs.writeShellScriptBin "tpass" (builtins.readFile ./tpass.sh))
+      (pkgs.writeShellScriptBin "wgkill" (builtins.readFile ./wgkill.sh))
     ];
-
     programs.password-store = {
+      package = pkgs.pass.withExtensions (exts: [ exts.pass-otp ]);
       enable = config.ft.pass.enable;
       settings = lib.mkIf config.ft.pass.enable { PASSWORD_STORE_DIR = "$HOME/.password-store"; };
     };

@@ -1,7 +1,6 @@
 .PHONY: rebuild test
 
-# NIXHOST := $(shell echo $$NIXHOST)
-NIXHOST = undefined
+NIXHOST := $(shell echo $$NIXHOST)
 
 rebuild:
 	sudo nixos-rebuild switch --flake /etc/nixos#$(NIXHOST) --impure

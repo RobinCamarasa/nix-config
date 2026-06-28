@@ -24,8 +24,6 @@
   networking.hostName = "nixos"; # Define your hostname.
   networking.networkmanager.enable = true;
 
-  hardware.bluetooth.enable = true;
-
   time.timeZone = "Europe/Amsterdam";
 
   i18n.defaultLocale = "en_IN";
@@ -50,8 +48,8 @@
   services.ollama.enable = true;
 
   # Enable the GNOME Desktop Environment.
-  services.xserver.displayManager.gdm.enable = true;
-  services.xserver.desktopManager.gnome.enable = true;
+  services.displayManager.gdm.enable = true;
+  services.desktopManager.gnome.enable = true;
 
   # Configure keymap in X11
   services.xserver.xkb = {
@@ -66,18 +64,17 @@
   services.printing.enable = true;
 
   # Enable sound with pipewire.
+  hardware.bluetooth.enable = true;
   services.pulseaudio.enable = false;
+
   security.rtkit.enable = true;
   services.pipewire = {
     enable = true;
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    # If you want to use JACK applications, uncomment this
     jack.enable = true;
-
-    # use the example session manager (no others are packaged yet so this is enabled by default,
-    # no need to redefine it in your config for now)
+    # If you want to use JACK applications, uncomment this
     #media-session.enable = true;
   };
   security.sudo.extraRules = [
@@ -116,6 +113,7 @@
   environment.systemPackages = with pkgs; [
     # Fonts
     nerd-fonts.inconsolata
+    nerd-fonts.open-dyslexic
 
     # CLI
     ## Essentials
@@ -127,12 +125,14 @@
     tldr
     fzf
     man-pages
+    pstree
+    file
     ## Parsing
     jq
     yq
     qrencode
     pandoc
-    poppler_utils
+    poppler-utils
 
     # TUI
     btop
@@ -153,10 +153,10 @@
     sxiv
     ## Browser
     brave
-    ## Sound
-    helvum
 
     # Dev
+    ## Diagrams
+    d2
     ## Tools
     gh
     glab
@@ -172,6 +172,7 @@
     jdk8
     ## Go
     go
+    delve
     ## Rust
     cargo
     cargo-watch
@@ -187,7 +188,7 @@
     haskellPackages.cabal-install
     ## Python
     poetry
-    (python312.withPackages (
+    (python313.withPackages (
       ps: with ps; [
         debugpy
         numpy
@@ -198,10 +199,23 @@
     texliveFull
     ## js
     bun
+    nodejs
 
     # Virtualization
     qemu
     quickemu
+
+    # Android
+    android-tools
+    scrcpy
+
+    # at
+    at
+
+    # other
+    melt
+
+    crosspipe
   ];
 
   programs.java = {
@@ -211,6 +225,7 @@
 
   virtualisation.docker.enable = true;
   services.openssh.enable = true;
+  services.atd.enable = true;
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];

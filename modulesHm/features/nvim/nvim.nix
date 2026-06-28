@@ -7,6 +7,7 @@
 }:
 let
   hlp = import ./../../../utils/helpers.nix { inherit inputs; };
+  stablePkgs = import inputs.nixpkgs-stable { system = builtins.currentSystem; };
 in
 {
   options = {
@@ -22,19 +23,20 @@ in
     );
 
     programs.neovim = {
+      package = stablePkgs.neovim-unwrapped;
       enable = true;
       viAlias = true;
       vimAlias = true;
       vimdiffAlias = true;
-      extraPackages = with pkgs; [
+      extraPackages = with stablePkgs; [
         # dhall
         dhall-lsp-server
 
         # Nix
-        nixfmt-rfc-style
+        nixfmt
         nixd
 
-        # Lua
+        # # Lua
         luajitPackages.lua-lsp
 
         # Rust
@@ -69,10 +71,14 @@ in
         ripgrep
         fd
       ];
-      extraLuaConfig = ''
+      initLua = ''
         ${builtins.readFile ./vim-basic.lua}
       '';
-      plugins = with pkgs.vimPlugins; [
+      plugins = with stablePkgs.vimPlugins; [
+        {
+          plugin = lazydev-nvim;
+          config = hlp.vim.toLuaFile ./plugins/lazydev.lua;
+        }
         luasnip
         {
           plugin = friendly-snippets;
@@ -121,6 +127,7 @@ in
           config = "colorscheme tokyonight-night";
         }
         nvim-web-devicons
+        nerdy-nvim
         telescope-ui-select-nvim
         {
           plugin = telescope-fzf-native-nvim;
@@ -147,6 +154,7 @@ in
           plugin = vim-fugitive;
           config = hlp.vim.toLuaFile ./plugins/vim-fugitive.lua;
         }
+
         {
           plugin = (
             nvim-treesitter.withPlugins (p: [
@@ -169,15 +177,17 @@ in
           );
           config = hlp.vim.toLuaFile ./plugins/nvim-treesitter.lua;
         }
+
         plenary-nvim
         {
           plugin = undotree;
           config = hlp.vim.toLuaFile ./plugins/undotree.lua;
         }
-        {
-          plugin = orgmode;
-          config = hlp.vim.toLuaFile ./plugins/nvim-orgmode.lua;
-        }
+
+        #{
+        #  plugin = orgmode;
+        #  config = hlp.vim.toLuaFile ./plugins/nvim-orgmode.lua;
+        #}
       ];
     };
   };

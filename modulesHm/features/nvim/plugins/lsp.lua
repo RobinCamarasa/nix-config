@@ -26,18 +26,32 @@ end
 local capabilities = vim.lsp.protocol.make_client_capabilities()
 capabilities = require("cmp_nvim_lsp").default_capabilities(capabilities)
 
-require("lspconfig").lua_ls.setup({
+vim.lsp.config("lua_ls", {
 	on_attach = on_attach,
 	capabilities = capabilities,
 	cmd = { "lua-lsp" },
+	settings = {
+		Lua = {
+			diagnostics = {
+				globals = { "vim" },
+			},
+			workspace = {
+				library = vim.api.nvim_get_runtime_file("", true),
+				checkThirdParty = false,
+			},
+			telemetry = {
+				enable = false,
+			},
+		},
+	},
 })
 
-require("lspconfig").basedpyright.setup({
+vim.lsp.config("basedpyright", {
 	on_attach = on_attach,
 	capabilities = capabilities,
 })
 
-require("lspconfig").rust_analyzer.setup({
+vim.lsp.config("rust_analyzer", {
 	on_attach = on_attach,
 	capabilities = capabilities,
 	settings = {
@@ -49,22 +63,22 @@ require("lspconfig").rust_analyzer.setup({
 	},
 })
 
-require("lspconfig").nixd.setup({
+vim.lsp.config("nixd", {
 	on_attach = on_attach,
 	capabilities = capabilities,
 })
 
-require("lspconfig").dhall_lsp_server.setup({
+vim.lsp.config("dhall_lsp_server", {
 	on_attach = on_attach,
 	capabilities = capabilities,
 })
 
-require("lspconfig").gopls.setup({
+vim.lsp.config("gopls", {
 	on_attach = on_attach,
 	capabilities = capabilities,
 })
 
-require("lspconfig").hls.setup({
+vim.lsp.config("hls", {
 	on_attach = on_attach,
 	capabilities = capabilities,
 })
@@ -72,10 +86,9 @@ require("lspconfig").hls.setup({
 local vue_ls_path = vim.fn.resolve(vim.fn.exepath("vue-language-server"))
 vue_ls_path = vim.fn.fnamemodify(vue_ls_path, ":h:h") .. "/lib/node_modules/@vue/language-server"
 
-require("lspconfig").ts_ls.setup({
+vim.lsp.config("ts_ls", {
 	on_attach = on_attach,
 	capabilities = capabilities,
-
 	init_options = {
 		plugins = {
 			{
@@ -90,4 +103,15 @@ require("lspconfig").ts_ls.setup({
 		"typescript",
 		"vue",
 	},
+})
+
+vim.lsp.enable({
+	"lua_ls",
+	"basedpyright",
+	"rust_analyzer",
+	"nixd",
+	"dhall_lsp_server",
+	"gopls",
+	"hls",
+	"ts_ls",
 })

@@ -20,6 +20,8 @@ in
   ft.tmux.main = true;
 
   ft.ncspot.enable = false;
+  ft.neomutt.enable = true;
 
   programs.home-manager.enable = true;
+
 }

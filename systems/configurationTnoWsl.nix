@@ -53,7 +53,7 @@
     ## Other
     qrencode
     pandoc
-    poppler_utils
+    poppler-utils
     pre-commit
     rustfmt
     kubernetes-helm
