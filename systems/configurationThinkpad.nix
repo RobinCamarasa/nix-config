@@ -216,6 +216,9 @@
     melt
 
     crosspipe
+
+    # AI
+    crush
   ];
 
   programs.java = {
