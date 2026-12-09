@@ -7,7 +7,6 @@
 }:
 let
   hlp = import ./../../../utils/helpers.nix { inherit inputs; };
-  stablePkgs = import inputs.nixpkgs-stable { system = builtins.currentSystem; };
 in
 {
   options = {
@@ -23,14 +22,16 @@ in
     );
 
     programs.neovim = {
-      package = stablePkgs.neovim-unwrapped;
+      package = pkgs.neovim-unwrapped;
       enable = true;
       viAlias = true;
       vimAlias = true;
       vimdiffAlias = true;
       withPython3 = true;
       withRuby = true;
-      extraPackages = with stablePkgs; [
+      extraPackages = with pkgs; [
+        tree-sitter
+
         # dhall
         dhall-lsp-server
 
@@ -76,7 +77,7 @@ in
       initLua = ''
         ${builtins.readFile ./vim-basic.lua}
       '';
-      plugins = with stablePkgs.vimPlugins; [
+      plugins = with pkgs.vimPlugins; [
         {
           plugin = lazydev-nvim;
           type = "viml";
@@ -102,7 +103,6 @@ in
         }
         vim-dadbod
         vim-dadbod-ui
-        rest-nvim
         {
           plugin = harpoon2;
           type = "viml";
