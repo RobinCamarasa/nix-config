@@ -28,6 +28,8 @@ in
       viAlias = true;
       vimAlias = true;
       vimdiffAlias = true;
+      withPython3 = true;
+      withRuby = true;
       extraPackages = with stablePkgs; [
         # dhall
         dhall-lsp-server
@@ -77,21 +79,25 @@ in
       plugins = with stablePkgs.vimPlugins; [
         {
           plugin = lazydev-nvim;
+          type = "viml";
           config = hlp.vim.toLuaFile ./plugins/lazydev.lua;
         }
         luasnip
         {
           plugin = friendly-snippets;
+          type = "viml";
           config = hlp.vim.toLuaFile ./plugins/nvim-friendly-snippet.lua;
         }
         {
           plugin = which-key-nvim;
+          type = "viml";
           config = hlp.vim.toLuaFile ./plugins/which-key.lua;
         }
 
         cmp_luasnip
         {
           plugin = nvim-cmp;
+          type = "viml";
           config = hlp.vim.toLuaFile ./plugins/nvim-cmp.lua;
         }
         vim-dadbod
@@ -99,12 +105,14 @@ in
         rest-nvim
         {
           plugin = harpoon2;
+          type = "viml";
           config = hlp.vim.toLuaFile ./plugins/nvim-harpoon.lua;
         }
         neodev-nvim # LSP essential
         cmp-nvim-lsp # LSP essential
         {
           plugin = nvim-lspconfig;
+          type = "viml";
           config = hlp.vim.toLuaFile ./plugins/lsp.lua;
         }
 
@@ -115,15 +123,18 @@ in
         nvim-dap-python
         {
           plugin = nvim-dap;
+          type = "viml";
           config = hlp.vim.toLuaFile ./plugins/nvim-dap.lua;
         }
         {
           plugin = conform-nvim;
+          type = "viml";
           config = hlp.vim.toLuaFile ./plugins/conform.lua;
         }
 
         {
           plugin = tokyonight-nvim;
+          type = "viml";
           config = "colorscheme tokyonight-night";
         }
         nvim-web-devicons
@@ -131,27 +142,33 @@ in
         telescope-ui-select-nvim
         {
           plugin = telescope-fzf-native-nvim;
+          type = "viml";
           config = hlp.vim.toLuaFile ./plugins/telescope.lua;
         }
         {
           plugin = telescope-symbols-nvim;
+          type = "viml";
           config = hlp.vim.toLuaFile ./plugins/telescope-symbols.lua;
         }
         vim-sleuth
         {
           plugin = mini-nvim;
+          type = "viml";
           config = hlp.vim.toLuaFile ./plugins/mini-nvim.lua;
         }
         {
           plugin = oil-nvim;
+          type = "viml";
           config = hlp.vim.toLuaFile ./plugins/nvim-oil.lua;
         }
         {
           plugin = gitsigns-nvim;
+          type = "viml";
           config = hlp.vim.toLuaFile ./plugins/gitsigns.lua;
         }
         {
           plugin = vim-fugitive;
+          type = "viml";
           config = hlp.vim.toLuaFile ./plugins/vim-fugitive.lua;
         }
 
@@ -175,12 +192,14 @@ in
               p.tree-sitter-vue
             ])
           );
+          type = "viml";
           config = hlp.vim.toLuaFile ./plugins/nvim-treesitter.lua;
         }
 
         plenary-nvim
         {
           plugin = undotree;
+          type = "viml";
           config = hlp.vim.toLuaFile ./plugins/undotree.lua;
         }
 

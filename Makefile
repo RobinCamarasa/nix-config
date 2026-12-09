@@ -1,4 +1,4 @@
-.PHONY: rebuild test boot clean update optimize
+.PHONY: rebuild test boot check clean update optimize
 
 NIXHOST := $(shell echo $$NIXHOST)
 
@@ -10,6 +10,9 @@ boot:
 
 test:
 	sudo nixos-rebuild test --flake /etc/nixos#$(NIXHOST) --impure
+
+check:
+	nixos-rebuild dry-build --flake /etc/nixos#$(NIXHOST) --impure
 
 clean:
 	sudo nix-collect-garbage --delete-older-than 2d
