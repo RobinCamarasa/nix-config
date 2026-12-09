@@ -153,6 +153,7 @@
     sxiv
     ## Browser
     brave
+    inputs.zen-browser.packages.${pkgs.system}.default
 
     # Dev
     ## Diagrams
