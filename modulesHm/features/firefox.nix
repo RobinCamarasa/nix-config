@@ -12,6 +12,7 @@
   config = {
     programs.firefox = lib.mkIf config.ft.firefox.enable {
       enable = true;
+      configPath = ".mozilla/firefox";
       policies = {
         DefaultDownloadDirectory = "/tmp";
       };

@@ -73,7 +73,6 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
     # If you want to use JACK applications, uncomment this
     #media-session.enable = true;
   };
@@ -153,6 +152,7 @@
     sxiv
     ## Browser
     brave
+    inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
 
     # Dev
     ## Diagrams
@@ -216,6 +216,9 @@
     melt
 
     crosspipe
+
+    # AI
+    crush
   ];
 
   programs.java = {
