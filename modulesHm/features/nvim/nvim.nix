@@ -7,7 +7,10 @@
 }:
 let
   hlp = import ./../../../utils/helpers.nix { inherit inputs; };
-  stablePkgs = import inputs.nixpkgs-stable { system = builtins.currentSystem; };
+  stablePkgs = import inputs.nixpkgs-stable {
+    system = builtins.currentSystem;
+    config.allowUnfree = true;
+  };
 in
 {
   options = {
@@ -183,6 +186,9 @@ in
           plugin = undotree;
           config = hlp.vim.toLuaFile ./plugins/undotree.lua;
         }
+
+        copilot-vim
+        CopilotChat-nvim
 
         #{
         #  plugin = orgmode;
