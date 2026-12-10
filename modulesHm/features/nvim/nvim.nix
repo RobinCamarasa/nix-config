@@ -7,13 +7,6 @@
 }:
 let
   hlp = import ./../../../utils/helpers.nix { inherit inputs; };
-<<<<<<< HEAD
-  stablePkgs = import inputs.nixpkgs-stable {
-    system = builtins.currentSystem;
-    config.allowUnfree = true;
-  };
-=======
->>>>>>> 518aec7264b87a1799f3ea183c72e07d9e01c60f
 in
 {
   options = {
