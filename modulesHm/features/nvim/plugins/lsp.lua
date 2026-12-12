@@ -105,6 +105,11 @@ vim.lsp.config("ts_ls", {
 	},
 })
 
+vim.lsp.config("clangd", {
+	on_attach = on_attach,
+	capabilities = capabilities,
+})
+
 vim.lsp.enable({
 	"lua_ls",
 	"basedpyright",
@@ -114,4 +119,5 @@ vim.lsp.enable({
 	"gopls",
 	"hls",
 	"ts_ls",
+	"clangd",
 })
