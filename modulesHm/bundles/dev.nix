@@ -17,6 +17,7 @@
     ../features/bash.nix
     ../features/zoxide.nix
     ../features/neomutt.nix
+    ../features/crush/crush.nix
 
     # homebrewed
     ../homebrewed-features/kubectl.nix
@@ -35,6 +36,7 @@
     ft.git.enable = lib.mkDefault config.bd.dev.enable;
     ft.bash.enable = lib.mkDefault config.bd.dev.enable;
     ft.zoxide.enable = lib.mkDefault config.bd.dev.enable;
+    ft.crush.enable = lib.mkDefault config.bd.dev.enable;
 
     # homebrewed
     ft.kubectl.enable = lib.mkDefault config.bd.dev.enable;
