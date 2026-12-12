@@ -15,6 +15,7 @@ in
 
   ft.bash.TSPATH = "${config.home.homeDirectory}/tno-gitlab/:/etc/nixos";
   ft.bash.NGPATH = "${config.home.homeDirectory}/tno-gitlab/";
+  ft.bash.greeting = false;
   ft.tmux.main = true;
 
   ft.ncspot.enable = false;
