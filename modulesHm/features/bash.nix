@@ -7,6 +7,11 @@
 {
   options = {
     ft.bash.enable = lib.mkEnableOption "enables bash";
+    ft.bash.greeting = lib.mkOption {
+      default = true;
+      type = lib.types.bool;
+      description = "show the startup greeting, which reads API keys with pass";
+    };
     ft.bash.TSPATH = lib.mkOption {
       default = "/etc/nixos";
       type = pkgs.lib.types.str;
@@ -23,6 +28,7 @@
       enable = true;
       enableCompletion = true;
       bashrcExtra = ''
+        ${lib.optionalString config.ft.bash.greeting ''
         if [[ $- == *i* ]] && [[ -z "$BASHEXTRARAN" ]]; then
           export BASHEXTRARAN="1"
           clear
@@ -101,6 +107,7 @@
 
           rm -f $cache
         fi
+        ''}
 
           export PATH="$HOME/.local/bin:$HOME/go/bin:$PATH:./"
           export TSPATH="${config.ft.bash.TSPATH}"
