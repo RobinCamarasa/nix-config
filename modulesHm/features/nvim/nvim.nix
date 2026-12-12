@@ -203,6 +203,9 @@ in
           config = hlp.vim.toLuaFile ./plugins/undotree.lua;
         }
 
+        copilot-vim
+        CopilotChat-nvim
+
         #{
         #  plugin = orgmode;
         #  config = hlp.vim.toLuaFile ./plugins/nvim-orgmode.lua;
