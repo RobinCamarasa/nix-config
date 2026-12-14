@@ -53,6 +53,8 @@ in
         lsp add typescript --command typescript-language-server --args --stdio --filetypes javascript --filetypes typescript --filetypes vue --init-options '{"plugins":[{"name":"@vue/typescript-plugin","location":"${pkgs.vue-language-server}/lib/node_modules/@vue/language-server","languages":["vue"]}]}'
         lsp add vue --command vue-language-server --args --stdio --filetypes vue
         lsp add c --command clangd --filetypes c --filetypes cpp --filetypes objc --filetypes objcpp
+
+        hook add PreToolUse --matcher "^bash$" --command "bash ${./hooks/bash-guard.sh}" --name bash-guard
       '';
     };
   };
