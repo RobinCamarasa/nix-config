@@ -14,6 +14,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # NixOS-WSL
+    nixos-wsl = {
+      url = "github:nix-community/NixOS-WSL";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Zen browser
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
@@ -40,6 +46,7 @@
         modules = [
           ./systems/configurationTnoWsl.nix
           inputs.home-manager.nixosModules.default
+          inputs.nixos-wsl.nixosModules.default
         ];
       };
     };

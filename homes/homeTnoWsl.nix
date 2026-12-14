@@ -20,4 +20,5 @@ in
   ft.ncspot.enable = false;
 
   programs.home-manager.enable = true;
+  nixpkgs.config.allowUnfree = true;
 }
