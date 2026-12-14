@@ -122,8 +122,6 @@
           }
       '';
       shellAliases = {
-        svi = "sudo -E -s nvim";
-        sgit = "sudo -E -s git";
         sshart = "ssh-keygen -lv -f -";
         d2export = "docker run -v $(pwd):/home/debian/src/ -v $HOME/cache:/home/ubuntu/.cache --user $(id -u):$(id -g) terrastruct/d2 "; # This is because puppeter and so on and so forth is a pain to install on nixos
         # TODO replace docker by podman
