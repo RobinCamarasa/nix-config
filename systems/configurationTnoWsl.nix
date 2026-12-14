@@ -149,6 +149,7 @@
   };
 
   home-manager = {
+    backupFileExtension = "bak";
     extraSpecialArgs = {
       inherit inputs;
     };
