@@ -218,7 +218,6 @@
     crosspipe
 
     # AI
-    crush
   ];
 
   programs.java = {
@@ -239,6 +238,7 @@
   system.stateVersion = "25.05"; # Did you read the comment?
 
   home-manager = {
+    useGlobalPkgs = true;
     extraSpecialArgs = {
       inherit inputs;
     };
