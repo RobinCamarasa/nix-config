@@ -46,6 +46,21 @@ vim.lsp.config("lua_ls", {
 	},
 })
 
+vim.lsp.config("bashls", {
+	on_attach = on_attach,
+	capabilities = capabilities,
+})
+
+vim.lsp.config("yamlls", {
+	on_attach = on_attach,
+	capabilities = capabilities,
+})
+
+vim.lsp.config("jsonls", {
+	on_attach = on_attach,
+	capabilities = capabilities,
+})
+
 vim.lsp.config("basedpyright", {
 	on_attach = on_attach,
 	capabilities = capabilities,
@@ -112,6 +127,9 @@ vim.lsp.config("clangd", {
 
 vim.lsp.enable({
 	"lua_ls",
+	"bashls",
+	"yamlls",
+	"jsonls",
 	"basedpyright",
 	"rust_analyzer",
 	"nixd",

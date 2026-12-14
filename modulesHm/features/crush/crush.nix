@@ -19,6 +19,9 @@ in
       pkgs.gopls
       pkgs.nixd
       pkgs.luajitPackages.lua-lsp
+      pkgs.bash-language-server
+      pkgs.yaml-language-server
+      pkgs.vscode-langservers-extracted
       pkgs.basedpyright
       pkgs.rust-analyzer
       pkgs.dhall-lsp-server
@@ -46,6 +49,9 @@ in
         lsp add go --command gopls
         lsp add nix --command nixd
         lsp add lua --command lua-lsp --filetypes lua
+        lsp add bash --command bash-language-server --args start --filetypes sh --filetypes bash
+        lsp add yaml --command yaml-language-server --args --stdio --filetypes yaml
+        lsp add json --command vscode-json-language-server --args --stdio --filetypes json --filetypes jsonc
         lsp add python --command basedpyright-langserver --args --stdio --filetypes python
         lsp add rust --command rust-analyzer --filetypes rust
         lsp add dhall --command dhall-lsp-server --filetypes dhall

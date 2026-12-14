@@ -42,6 +42,13 @@ in
         # # Lua
         luajitPackages.lua-lsp
 
+        # Bash
+        bash-language-server
+
+        # YAML / JSON
+        yaml-language-server
+        vscode-langservers-extracted
+
         # Rust
         rust-analyzer
         rustfmt
