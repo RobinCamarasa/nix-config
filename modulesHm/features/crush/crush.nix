@@ -18,7 +18,17 @@ in
       crushPkg
       pkgs.gopls
       pkgs.nixd
+      pkgs.luajitPackages.lua-lsp
+      pkgs.basedpyright
+      pkgs.rust-analyzer
+      pkgs.dhall-lsp-server
+      pkgs.haskell-language-server
+      pkgs.typescript
+      pkgs.typescript-language-server
+      pkgs.vue-language-server
+      pkgs.clang-tools
     ];
+    xdg.configFile."crush/CRUSH.md".source = ./CRUSH.md;
     xdg.configFile."crush/crushrc" = {
       executable = true;
       text = ''
@@ -27,6 +37,7 @@ in
         # OAuth tokens stay in ~/.local/share/crush/crush.json.
 
         option skill-path ${./skills}
+        option global-context-path ${config.xdg.configHome}/crush/CRUSH.md
 
         model large copilot/claude-haiku-5.5 --max-tokens 100000
 
@@ -34,6 +45,16 @@ in
 
         lsp add go --command gopls
         lsp add nix --command nixd
+        lsp add lua --command lua-lsp --filetypes lua
+        lsp add python --command basedpyright-langserver --args --stdio --filetypes python
+        lsp add rust --command rust-analyzer --filetypes rust
+        lsp add dhall --command dhall-lsp-server --filetypes dhall
+        lsp add haskell --command haskell-language-server-wrapper --args --lsp --filetypes haskell
+        lsp add typescript --command typescript-language-server --args --stdio --filetypes javascript --filetypes typescript --filetypes vue --init-options '{"plugins":[{"name":"@vue/typescript-plugin","location":"${pkgs.vue-language-server}/lib/node_modules/@vue/language-server","languages":["vue"]}]}'
+        lsp add vue --command vue-language-server --args --stdio --filetypes vue
+        lsp add c --command clangd --filetypes c --filetypes cpp --filetypes objc --filetypes objcpp
+
+        hook add PreToolUse --matcher "^bash$" --command "bash ${./hooks/bash-guard.sh}" --name bash-guard
       '';
     };
   };

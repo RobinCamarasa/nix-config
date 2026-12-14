@@ -47,6 +47,9 @@ in
         rustfmt
         lldb_18
 
+        # C / C++
+        clang-tools
+
         # go
         gopls
         delve
