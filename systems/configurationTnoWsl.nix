@@ -69,6 +69,7 @@
 
     # Dev
     ## Tools
+    pre-commit
     gh
     glab
     kubectl
