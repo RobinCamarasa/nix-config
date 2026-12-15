@@ -7,6 +7,11 @@
 }:
 let
   hlp = import ./../../../utils/helpers.nix { inherit inputs; };
+  d2Grammar = pkgs.tree-sitter.buildGrammar {
+    language = "d2";
+    version = inputs.tree-sitter-d2.shortRev;
+    src = inputs.tree-sitter-d2;
+  };
 in
 {
   options = {
@@ -77,6 +82,12 @@ in
 
         # vue
         vue-language-server
+
+        # helm
+        helm-ls
+
+        # typst
+        tinymist
 
         # other
         xclip
@@ -200,6 +211,9 @@ in
               p.tree-sitter-haskell
               p.tree-sitter-typescript
               p.tree-sitter-vue
+              p.tree-sitter-helm
+              p.tree-sitter-typst
+              d2Grammar
             ])
           );
           type = "viml";

@@ -144,7 +144,24 @@
         "home-manager": "home-manager",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
+        "tree-sitter-d2": "tree-sitter-d2",
         "zen-browser": "zen-browser"
+      }
+    },
+    "tree-sitter-d2": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1792878051,
+        "narHash": "sha256-5OBG7FPZANtf+HoVZv9+sCC58qN4SMmHl5vxsHvj13g=",
+        "owner": "ravsii",
+        "repo": "tree-sitter-d2",
+        "rev": "7bba28221d8c466d28b725124494bf89219326fd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ravsii",
+        "repo": "tree-sitter-d2",
+        "type": "github"
       }
     },
     "treefmt-nix": {

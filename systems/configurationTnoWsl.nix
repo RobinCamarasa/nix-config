@@ -99,6 +99,8 @@
     python3
     ## Latex
     texliveFull
+    ## Typst
+    typst
     ## js
     bun
     ## sql

@@ -197,6 +197,8 @@
     ))
     ## Latex
     texliveFull
+    ## Typst
+    typst
     ## js
     bun
     nodejs

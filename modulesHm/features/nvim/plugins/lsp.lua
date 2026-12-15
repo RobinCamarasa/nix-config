@@ -3,6 +3,13 @@ require("which-key").add({
 })
 --
 
+vim.filetype.add({
+	extension = {
+		d2 = "d2",
+	},
+})
+
+
 local on_attach = function(_, bufnr)
 	local bufmap = function(keys, func, desc)
 		vim.keymap.set("n", keys, func, { buffer = bufnr, desc = desc })
@@ -125,6 +132,16 @@ vim.lsp.config("clangd", {
 	capabilities = capabilities,
 })
 
+vim.lsp.config("helm_ls", {
+	on_attach = on_attach,
+	capabilities = capabilities,
+})
+
+vim.lsp.config("tinymist", {
+	on_attach = on_attach,
+	capabilities = capabilities,
+})
+
 vim.lsp.enable({
 	"lua_ls",
 	"bashls",
@@ -138,4 +155,6 @@ vim.lsp.enable({
 	"hls",
 	"ts_ls",
 	"clangd",
+	"helm_ls",
+	"tinymist",
 })

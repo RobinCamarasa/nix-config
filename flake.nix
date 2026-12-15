@@ -31,6 +31,12 @@
       url = "github:charmbracelet/nur";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # D2 tree-sitter grammar (no flake.nix upstream)
+    tree-sitter-d2 = {
+      url = "github:ravsii/tree-sitter-d2";
+      flake = false;
+    };
   };
 
   outputs =
